@@ -59,12 +59,18 @@
       }
     }
 
-    // 2. Own profile page (/user/<name>) when logged-in profile controls are visible
+    // 2. Own profile page (/user/<name> or SPA view with "Customize your profile")
     const urlMatch = window.location.pathname.match(/^\/user\/([A-Za-z0-9_-]{3,20})/);
+    const pageText = collectDeepText(document).join("\n").slice(0, 6000);
     if (urlMatch && !["me", "anonymous"].includes(urlMatch[1].toLowerCase())) {
-      const pageText = (document.body ? document.body.innerText : "").slice(0, 4000);
       if (pageText.includes("Customize your profile") || pageText.includes("Create Post")) {
         return urlMatch[1];
+      }
+    }
+    if (pageText.includes("Customize your profile")) {
+      const uMatch = pageText.match(/\bu\/([A-Za-z0-9_-]{3,20})\b/);
+      if (uMatch && !["me", "anonymous"].includes(uMatch[1].toLowerCase())) {
+        return uMatch[1];
       }
     }
     return "";
