@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import type { RedditAccount } from "@/lib/reddit";
 
@@ -47,6 +48,7 @@ function formatProxyShort(proxy?: string): { hostPort: string; session: string; 
 }
 
 export default function DashboardClient({ initialAccounts, initialSupabaseConfigured }: Props) {
+  const router = useRouter();
   const [accounts, setAccounts] = useState<RedditAccount[]>(initialAccounts);
   const [supabaseConfigured, setSupabaseConfigured] = useState(initialSupabaseConfigured);
   const [accountInput, setAccountInput] = useState("");
@@ -271,8 +273,21 @@ export default function DashboardClient({ initialAccounts, initialSupabaseConfig
             <div className="sub">Accounts, assigned proxies, active/deactivated status &amp; live extension DOM monitor</div>
           </div>
         </div>
-        <div className={`oauth-pill ${supabaseConfigured ? "ok" : ""}`}>
-          {supabaseConfigured ? "Supabase Backend Connected" : "Local JSON (Add Supabase in .env)"}
+        <div className="actions">
+          <div className={`oauth-pill ${supabaseConfigured ? "ok" : ""}`}>
+            {supabaseConfigured ? "Supabase Backend Connected" : "Local JSON (Add Supabase in .env)"}
+          </div>
+          <button
+            type="button"
+            className="btn-sm"
+            onClick={async () => {
+              await fetch("/api/auth/logout", { method: "POST" });
+              router.push("/login");
+              router.refresh();
+            }}
+          >
+            Sign Out
+          </button>
         </div>
       </header>
 
