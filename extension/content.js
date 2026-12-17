@@ -27,7 +27,7 @@
     return chunks;
   }
 
-  function detectUsername() {
+  function detectUsername(fullText) {
     // 1. Check Reddit app shell / header shadow DOM (never feed posts or ads)
     const app = document.querySelector("shreddit-app");
     const appUser = app && (app.getAttribute("user-name") || app.getAttribute("username"));
@@ -61,14 +61,13 @@
 
     // 2. Own profile page (/user/<name> or SPA view with "Customize your profile")
     const urlMatch = window.location.pathname.match(/^\/user\/([A-Za-z0-9_-]{3,20})/);
-    const pageText = collectDeepText(document).join("\n").slice(0, 6000);
     if (urlMatch && !["me", "anonymous"].includes(urlMatch[1].toLowerCase())) {
-      if (pageText.includes("Customize your profile") || pageText.includes("Create Post")) {
+      if (fullText.includes("Customize your profile") || fullText.includes("Create Post")) {
         return urlMatch[1];
       }
     }
-    if (pageText.includes("Customize your profile")) {
-      const uMatch = pageText.match(/\bu\/([A-Za-z0-9_-]{3,20})\b/);
+    if (fullText.includes("Customize your profile")) {
+      const uMatch = fullText.match(/\bu\/([A-Za-z0-9_-]{3,20})\b/);
       if (uMatch && !["me", "anonymous"].includes(uMatch[1].toLowerCase())) {
         return uMatch[1];
       }
@@ -146,7 +145,7 @@
   function inspectDom() {
     const fullText = collectDeepText(document).join("\n");
     const low = fullText.slice(0, 12000).toLowerCase();
-    const username = detectUsername();
+    const username = detectUsername(fullText);
 
     let status = "unknown";
     let message = "";
