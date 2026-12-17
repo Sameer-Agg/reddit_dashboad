@@ -12,11 +12,11 @@ export async function POST(req: Request) {
     password?: string;
   };
 
-  const user = (body.username ?? "").trim();
+  const user = (body.username ?? cfg.username).trim();
   const pass = body.password ?? "";
 
   if (user !== cfg.username || pass !== cfg.password) {
-    return NextResponse.json({ detail: "Invalid username or password." }, { status: 401 });
+    return NextResponse.json({ detail: "Invalid password." }, { status: 401 });
   }
 
   const token = await createSessionToken(cfg.username);
