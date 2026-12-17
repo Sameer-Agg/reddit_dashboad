@@ -62,13 +62,19 @@ export async function saveAccounts(accounts: RedditAccount[]): Promise<void> {
   if (sb) {
     try {
       if (accounts.length > 0) {
+        const allKeys = Array.from(new Set(accounts.flatMap((a) => Object.keys(a))));
+        const normalized = accounts.map((a) => {
+          const obj: Record<string, unknown> = {};
+          for (const k of allKeys) obj[k] = (a as unknown as Record<string, unknown>)[k] ?? null;
+          return obj;
+        });
         const up = await fetch(`${sb.url}/rest/v1/reddit_accounts?on_conflict=username`, {
           method: "POST",
           headers: {
             ...sbHeaders(sb.key),
             Prefer: "resolution=merge-duplicates",
           },
-          body: JSON.stringify(accounts),
+          body: JSON.stringify(normalized),
         });
         if (!up.ok) {
           throw new Error(`Supabase save failed (${up.status})`);
