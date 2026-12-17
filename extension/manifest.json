@@ -5,6 +5,7 @@
   "description": "Read-only DOM status detector that reports Reddit account errors/bans to the local dashboard.",
   "permissions": [],
   "host_permissions": [
+    "https://reddit-dashboad.vercel.app/*",
     "http://127.0.0.1:3000/*",
     "http://localhost:3000/*"
   ],
