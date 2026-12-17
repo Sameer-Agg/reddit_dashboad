@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+
+# Environment & Secrets (never commit real keys)
+.env
+.env*.local
+
+# Account & Proxy Data (never commit accounts/proxies)
+data/
+*.cookies.json
+*.fresh.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

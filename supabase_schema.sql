@@ -1,0 +1,25 @@
+-- Run this in your Supabase SQL Editor to create the table for the dashboard
+create table if not exists public.reddit_accounts (
+  username text primary key,
+  profile_url text not null,
+  is_active boolean not null default true,
+  proxy text default '',
+  cc text default '',
+  batch text default '',
+  notes text default '',
+  reddit_status text not null default 'unchecked',
+  dom_status text,
+  dom_message text,
+  dom_updated_at timestamptz,
+  total_karma integer,
+  link_karma integer,
+  comment_karma integer,
+  created_utc bigint,
+  reddit_age text,
+  communities jsonb default '[]'::jsonb,
+  recent_activities jsonb default '[]'::jsonb,
+  history_count integer,
+  last_checked timestamptz,
+  error text,
+  added_at timestamptz not null default now()
+);

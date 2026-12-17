@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Status Reader",
+  "version": "1.0.0",
+  "description": "Read-only DOM status detector that reports Reddit account errors/bans to the local dashboard.",
+  "permissions": [],
+  "host_permissions": [
+    "http://127.0.0.1:3000/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.reddit.com/*", "https://old.reddit.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
